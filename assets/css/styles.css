@@ -86,9 +86,9 @@ video {
   border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-.brand-mark span:nth-child(1) { background: var(--red); }
+.brand-mark span:nth-child(1) { background: var(--blue); }
 .brand-mark span:nth-child(2) { background: var(--gold); }
-.brand-mark span:nth-child(3) { background: var(--blue); }
+.brand-mark span:nth-child(3) { background: var(--red); }
 .brand-mark span:nth-child(4) { background: var(--green); }
 
 .nav-links {
@@ -394,6 +394,9 @@ button.gallery-trigger {
 }
 
 .button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1683,3 +1686,29 @@ body.en .contact-hero h1 {
 @media (max-width: 760px) {
   .biography-page-hero { background-position: center, 53% top; }
 }
+
+.biography-page-hero { background-position: center, 60% 35%; }
+.video-slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0; }
+.video-slider > .card { flex: 0 0 min(820px, 88%); min-width: 0; scroll-snap-align: start; }
+.product-card > a { display: block; }
+
+/* Brighten the photograph independently from the header text. */
+.biography-page-hero::before {
+  background-image: var(--page-bg);
+  background-size: cover;
+  background-position: inherit;
+  filter: brightness(1.8);
+}
+.biography-page-hero .hero-content { text-shadow: 0 2px 12px rgba(0, 0, 0, .85); }
+.video-slider .card-body { padding: 16px 20px; }
+.video-slider h3 { margin: 0; font-size: clamp(.9rem, 1.15vw, 1.05rem); line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
+
+.biography-page-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.12) 35%, rgba(0,0,0,.35) 72%, #050505 100%);
+  pointer-events: none;
+}
+.resource-carousel { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0; }
+.resource-slide { flex: 0 0 min(820px, 88%); min-width: 0; scroll-snap-align: start; border-radius: 8px; overflow: hidden; background: #111; }
+.resource-slide img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.button:disabled { opacity: 1; cursor: not-allowed; }

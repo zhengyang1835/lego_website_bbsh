@@ -12,7 +12,9 @@ const translations = {
     chinaVideoTitle: "全球最赚钱的玩具，是怎么进入中国的？",
     snakeVideoTitle: "可怕的，真的是蛇吗？",
     umarakVideoTitle: "为了一块面具花3000元？国内当年根本买不到！乐高生化战士71316巫马卡",
-    product1Text: "亚克力桌面摆件，适合与小型 MOC 场景同框展示。",
+    freeResources: "免费素材库", moreImages: "获取更多影像", getFreeResources: "获取免费素材", resourceLinkPending: "链接即将开放", resourceImageAlt: "经典乐高套装影像", newPhotoAlt: "乐高摄影作品",
+    product1Price: "售价19元", snakeVideoTitle: "可怕的，真的是蛇吗？", schoolVideoTitle: "18岁，我和你在高三，和乐高的故事。", previousVideos: "上一组", nextVideos: "下一组", moreVideos: "更多视频",
+    product1Text: "前往闲鱼店铺选购。",
     product2Text: "五张摄影风明信片，记录东方建筑与乐高颗粒的交汇。",
     product3Text: "金属徽章，黑金配色，适合背包、相机包或展示墙。",
     mainNavigation: "主导航",
@@ -74,7 +76,7 @@ const translations = {
     pageTitleGalleryPosters: "怀旧系列 | 半北山河",
     pageTitleQa: "答疑解惑 | 半北山河",
     pageTitleWorkNinjago: "幻影忍者评测 | 半北山河",
-    pageTitleStore: "官方商店 | 半北山河",
+    pageTitleStore: "商店 | 半北山河",
     pageTitleGalleryPhotos: "精选照片 | 半北山河",
     pageTitleWorkChina: "用乐高讲好中国故事 | 半北山河",
     redirectGallery: "正在进入影像馆：",
@@ -86,7 +88,7 @@ const translations = {
     navGallery: "影像馆",
     navPhotos: "精选照片",
     navVideos: "视频作品",
-    navStore: "官方商店",
+    navStore: "商店",
     navQA: "答疑解惑",
     navContact: "联系我们",
     langButton: "EN",
@@ -160,7 +162,7 @@ const translations = {
     mat3Title: "视频分镜模板",
     mat3Text: "开场钩子、细节扫拍、结构拆解、结尾观点，帮助创作者更稳定地输出。",
     bioTitle: "个人简介",
-    bioLead: "半北山河是一位专注乐高内容的独立 Bilibili 创作者。",
+    bioLead: "乐高创作者半北山河",
     bioP1: "2017年的一天，一位10岁的男孩用旧手机拍摄了他的第一条乐高视频。9年间，这位男孩创作一份又一份作品，成为我们熟悉的“半北山河”。他用热情浇筑乐高评测，用创意讲中国故事，更站在乐高迷的立场，为乐高玩家发声。",
     bioP2: "1100万播放，4.5万粉丝，《用乐高讲好中国故事》用MOC和视频讲述乐高与中华优秀传统文化、非遗；《幻影忍者系列评测》用套装评测回溯童年的经典动画；《人仔档案馆》探索有意思的人仔，科普背后的故事；《乐高与中国改革开放的相遇》实地探访北京，讲述乐高在中国的发展历程；《捕蛇者说》用定格动画演绎文言文《捕蛇者说》，让网友看到乐高版的诗词、文言文等中华经典。",
     bioP3: "欢迎来到半北山河的网站！在这里观看更多作品，分享投稿你的想法和创意！",
@@ -181,12 +183,12 @@ const translations = {
     video3: "半北山河精选视频 03",
     video4: "半北山河精选视频 04",
     storeComingSoon: "敬请期待",
-    storeTitle: "官方商店",
-    storeLead: "欢迎进入官方商店选购相关周边",
+    storeTitle: "商店",
+    storeLead: "欢迎进入商店选购相关周边",
     taobao: "淘宝店铺",
     xianyu: "闲鱼店铺",
     bilibiliSupport: "B站充电",
-    product1: "黑袍诗人纪念立牌",
+    product1: "半北山河个人砖",
     product2: "中式 MOC 明信片套组",
     product3: "半北山河颗粒徽章",
     qaTitle: "答疑解惑",
@@ -231,7 +233,9 @@ const translations = {
     chinaVideoTitle: "How did the world’s most profitable toy brand enter China?",
     snakeVideoTitle: "Are snakes really what we should fear?",
     umarakVideoTitle: "3,000 yuan for a mask? It wasn’t even available in China at the time! LEGO BIONICLE Umarak the Destroyer (71316)",
-    product1Text: "An acrylic display stand to pair with your small original LEGO builds.",
+    freeResources: "Free Resource Library", moreImages: "Explore More Images", getFreeResources: "Get Free Resources", resourceLinkPending: "Link coming soon", resourceImageAlt: "Classic LEGO set photography", newPhotoAlt: "LEGO photography",
+    product1Price: "CNY 19", snakeVideoTitle: "Terrifying—is it really a snake?", schoolVideoTitle: "At 18: Our final school year and our story with LEGO.", previousVideos: "Previous", nextVideos: "Next", moreVideos: "More videos",
+    product1Text: "Shop on Xianyu.",
     product2Text: "Five photographic postcards celebrating Chinese architecture through LEGO bricks.",
     product3Text: "A black-and-gold metal badge for your backpack, camera bag, or display wall.",
     mainNavigation: "Main navigation",
@@ -293,7 +297,7 @@ const translations = {
     pageTitleGalleryPosters: "Nostalgic Collections | Banbei Shanhe",
     pageTitleQa: "Q&A | Banbei Shanhe",
     pageTitleWorkNinjago: "NINJAGO Reviews | Banbei Shanhe",
-    pageTitleStore: "Official Store | Banbei Shanhe",
+    pageTitleStore: "Store | Banbei Shanhe",
     pageTitleGalleryPhotos: "Selected Photos | Banbei Shanhe",
     pageTitleWorkChina: "Telling Chinese Stories with LEGO | Banbei Shanhe",
     redirectGallery: "Opening the gallery:",
@@ -379,7 +383,7 @@ const translations = {
     mat3Title: "Video Storyboard Template",
     mat3Text: "Plan your opening hook, close-up shots, structural breakdown, and final thoughts for a more consistent video production workflow.",
     bioTitle: "Biography",
-    bioLead: "Banbei Shanhe is an independent Bilibili creator focused on LEGO content.",
+    bioLead: "LEGO creator Banbei Shanhe",
     bioP1: "One day in 2017, a ten-year-old boy filmed his first LEGO video on an old phone. Over the next nine years, he created one project after another, becoming the creator we know as Banbei Shanhe. He brings passion to LEGO reviews and imagination to Chinese storytelling, always speaking up for LEGO fans as a fellow builder.",
     bioP2: "11 million views. 45,000 followers. Telling Chinese Stories with LEGO explores traditional Chinese culture and intangible cultural heritage through MOCs and video. NINJAGO Reviews revisits a beloved childhood animated series through set reviews. The Minifigure Archive explores fascinating minifigures and the stories behind them. When LEGO Met China’s Reform and Opening-Up visits Beijing to trace LEGO’s development in China. The Snake Catcher brings the classical Chinese essay of the same name to life through stop-motion animation, inviting viewers to discover Chinese poetry, prose, and other classics in LEGO form.",
     bioP3: "Welcome to the Banbei Shanhe website! Discover more work here, and share your ideas and creativity with us.",
@@ -400,12 +404,12 @@ const translations = {
     video3: "Banbei Shanhe Featured Video 03",
     video4: "Banbei Shanhe Featured Video 04",
     storeComingSoon: "Coming soon",
-    storeTitle: "Official Store",
-    storeLead: "Welcome to our official store—explore our merchandise.",
+    storeTitle: "Store",
+    storeLead: "Welcome to our store—explore our merchandise.",
     taobao: "Taobao Store",
     xianyu: "Xianyu Store",
     bilibiliSupport: "Support on Bilibili",
-    product1: "Black-Robed Poet Commemorative Stand",
+    product1: "BBSH Signature Brick",
     product2: "Chinese-Inspired MOC Postcard Set",
     product3: "Banbei Shanhe Brick Badge",
     qaTitle: "Q&A",
@@ -581,12 +585,14 @@ function storageWrite(key, value) {
 }
 
 function bindCarousel() {
-  const carousel = document.querySelector("[data-carousel]");
-  if (!carousel) return;
-  document.querySelectorAll("[data-carousel-dir]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const dir = Number(button.dataset.carouselDir);
-      carousel.scrollBy({ left: dir * carousel.clientWidth, behavior: "smooth" });
+  document.querySelectorAll(".carousel-wrap").forEach((wrapper) => {
+    const carousel = wrapper.querySelector("[data-carousel]");
+    if (!carousel) return;
+    wrapper.querySelectorAll("[data-carousel-dir]").forEach((button) => {
+      button.addEventListener("click", () => {
+        carousel.scrollBy({ left: Number(button.dataset.carouselDir) * carousel.clientWidth,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      });
     });
   });
 }
@@ -780,3 +786,10 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+document.querySelectorAll("[data-video-slide]").forEach(button => {
+  button.addEventListener("click", () => {
+    const slider = document.getElementById("more-videos");
+    slider.scrollBy({left: Number(button.dataset.videoSlide) * slider.clientWidth, behavior: "smooth"});
+  });
+});
