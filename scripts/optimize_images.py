@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate responsive WebP assets and update static pages. Requires Pillow."""
 import hashlib
+import base64
+import io
 import json
 import re
 from pathlib import Path
@@ -53,6 +55,10 @@ def image_tag(match, page):
     for name in ('src', 'srcset', 'sizes', 'width', 'height', 'loading', 'decoding', 'data-original-src'):
         tag = re.sub(r'\s+' + name + r'="[^"]*"', '', tag)
     fallback = min(item['variants'], key=lambda x: abs(x['width'] - 960))['path']
+    if 'data-hero-photo' in tag:
+        # A small first image must finish before JS starts video or a sharper photo.
+        fallback = item['variants'][0]['path']
+        return tag[:-1] + (' src="%s" width="%s" height="%s" loading="eager" decoding="async" data-original-src="%s">' % (fallback, item['width'], item['height'], source))
     srcset = ', '.join('%s %sw' % (v['path'], v['width']) for v in item['variants'])
     # Images are all after page heroes; native lazy loading still fetches nearby images.
     return tag[:-1] + (' src="%s" srcset="%s" sizes="%s" width="%s" height="%s" loading="lazy" decoding="async" data-original-src="%s">' % (fallback, srcset, sizes, item['width'], item['height'], source))
@@ -69,13 +75,22 @@ for page in ROOT.glob('*.html'):
         return "var(--responsive-page-image, url('%s')); --page-bg-mobile-image: url('%s'); --page-bg-desktop-image: url('%s')" % (match.group(1), '../optimized/' + Path(small).name, '../optimized/' + Path(large).name)
     # Original URL stays as fallback; responsive CSS replaces only the image layer.
     content = re.sub(r"(?:var\(--responsive-page-image, )?url\('([^']+)'\)\)?(?:; --page-bg-mobile-image: url\('[^']+'\); --page-bg-desktop-image: url\('[^']+'\))?", background, content)
-    content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-article-quiz', content)
-    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261203-article-quiz', content)
+    content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-hero-fallback', content)
+    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261203-hero-fallback', content)
     page.write_text(content)
 
 # Shared decorative background in CSS (preserve existing gradient and composition).
 css_path = ROOT / 'assets/css/styles.css'
 css = css_path.read_text()
+# Keep a recognizable photo underneath every network-dependent hero layer.
+with Image.open(ROOT / 'assets/picture/gallery/photography/bbsh-creative-journey.jpg') as original:
+    preview = ImageOps.exif_transpose(original).convert('RGB')
+    preview.thumbnail((48, 27), Image.Resampling.LANCZOS)
+    buffer = io.BytesIO()
+    preview.save(buffer, 'WEBP', quality=40, method=6)
+    declaration = '--home-photo-preview: url("data:image/webp;base64,%s");' % base64.b64encode(buffer.getvalue()).decode('ascii')
+    css = re.sub(r'\s*--home-photo-preview: url\("data:image/webp;base64,[^"]+"\);', '', css)
+    css = css.replace('.home-hero {', '.home-hero {\n  ' + declaration, 1)
 source = 'posters/e93770c95236aa9a05359f2e2083f7ed.jpg'
 item = variants(source)
 variant = min(item['variants'], key=lambda x: abs(x['width'] - 1600))['path']

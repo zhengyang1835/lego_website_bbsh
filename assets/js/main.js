@@ -727,53 +727,113 @@ function bindVideoPlayers() {
   });
 }
 
-// Prefer the photo when actual playback cannot keep up; no location lookup needed.
+// A real photo is visible before video is allowed to use the connection.
 function bindBackgroundVideo() {
   const video = document.querySelector("[data-background-video]");
-  if (!video) return;
+  const photo = document.querySelector("[data-hero-photo]");
+  if (!video || !photo) return;
+  const connection = navigator.connection;
+  const slowConnection = () => connection && (connection.saveData ||
+    /^(slow-2g|2g)$/.test(connection.effectiveType) ||
+    (connection.downlink > 0 && connection.downlink < 1.5));
   let stopped = false;
   let started = false;
+  let requested = false;
+  let photoReady = false;
+  let upgraded = false;
   let timer;
-  const clearTimer = () => clearTimeout(timer);
+  let retryTimer;
+  let failures = 0;
+  const smallPhoto = photo.getAttribute("src");
+  const resetTimer = () => { clearTimeout(timer); timer = undefined; };
+  const sharpenPhoto = () => {
+    if (!photoReady || upgraded || (connection && connection.saveData)) return;
+    upgraded = true;
+    const sharper = new Image();
+    sharper.fetchPriority = "low";
+    const src = window.matchMedia("(max-width: 760px)").matches || slowConnection()
+      ? photo.dataset.mobilePhoto : photo.dataset.desktopPhoto;
+    sharper.onload = async () => {
+      try {
+        await sharper.decode();
+        photo.src = src; // Only replace a working photo after its replacement decodes.
+      } catch (_) { /* Keep the small photo if decoding fails. */ }
+    };
+    sharper.src = src;
+  };
   const fallback = () => {
     if (stopped) return;
     stopped = true;
-    clearTimer();
+    resetTimer();
     video.classList.remove("is-playing");
     video.pause();
     video.removeAttribute("src");
-    video.querySelectorAll("source").forEach(source => source.remove());
-    video.load(); // Cancel media downloads; the responsive CSS photo remains visible.
+    video.load(); // Sources remain inert data-src attributes; cancel media downloads.
+    sharpenPhoto();
   };
   const armTimer = () => {
-    if (stopped || document.hidden || timer) return;
+    if (stopped || document.hidden || timer !== undefined) return;
     timer = setTimeout(fallback, started ? 4000 : 6000);
   };
-  const resetTimer = () => { clearTimer(); timer = undefined; };
+  const startVideo = () => {
+    if (requested || stopped || !photoReady || document.hidden) return;
+    if (slowConnection() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      fallback();
+      return;
+    }
+    requested = true;
+    const source = Array.from(video.querySelectorAll("source")).find(source =>
+      !source.media || window.matchMedia(source.media).matches);
+    if (!source) { fallback(); return; }
+    video.src = source.dataset.src;
+    armTimer();
+    try { video.play().catch(fallback); } catch (_) { fallback(); }
+  };
   video.addEventListener("playing", () => {
-    if (stopped) return;
+    if (stopped || video.readyState < 2) return;
     started = true;
     resetTimer();
     video.classList.add("is-playing");
   });
-  video.addEventListener("waiting", armTimer);
+  const showPhoto = () => {
+    video.classList.remove("is-playing");
+    if (requested) armTimer();
+  };
+  video.addEventListener("waiting", showPhoto);
+  video.addEventListener("stalled", showPhoto);
+  video.addEventListener("pause", showPhoto);
   video.addEventListener("error", fallback);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) resetTimer();
-    else if (!stopped && (video.paused || video.readyState < 3)) armTimer();
+    else if (!requested) startVideo();
+    else if (!stopped && (video.paused || video.readyState < 3)) showPhoto();
   });
-  const connection = navigator.connection;
-  if (connection && (connection.saveData || /^(slow-2g|2g)$/.test(connection.effectiveType) ||
-      (connection.downlink > 0 && connection.downlink < 1.5))) {
-    fallback();
-    return;
-  }
-  if (!video.paused && video.readyState >= 3) {
-    started = true;
-    video.classList.add("is-playing");
-  } else {
-    armTimer();
-    video.play().catch(fallback);
+  const onPhotoReady = () => {
+    if (photoReady || !photo.naturalWidth) return;
+    photoReady = true;
+    clearTimeout(retryTimer);
+    // Give the browser a paint opportunity before initiating media downloads.
+    window.requestAnimationFrame(() => window.requestAnimationFrame(startVideo));
+    if (stopped) sharpenPhoto();
+  };
+  photo.addEventListener("load", onPhotoReady);
+  photo.addEventListener("error", () => {
+    if (photoReady || failures >= 3) return;
+    failures += 1;
+    retryTimer = setTimeout(() => {
+      // Try an independent variant, then retry the small file without a cached error.
+      photo.src = failures === 1 ? photo.dataset.mobilePhoto : `${smallPhoto}?retry=${failures}`;
+    }, 1500 * failures);
+  });
+  window.addEventListener("online", () => {
+    if (photoReady) return;
+    clearTimeout(retryTimer);
+    failures = 0;
+    photo.src = smallPhoto;
+  });
+  if (photo.complete) {
+    if (photo.naturalWidth) onPhotoReady();
+    else photo.dispatchEvent(new Event("error"));
   }
 }
 
