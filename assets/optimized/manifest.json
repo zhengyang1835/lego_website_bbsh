@@ -592,30 +592,30 @@
       }
     ]
   },
-  "assets/picture/biography/reading.jpg": {
-    "width": 2880,
-    "height": 1620,
-    "original_bytes": 2915490,
+  "assets/picture/biography/reading-header.jpg": {
+    "width": 2048,
+    "height": 1152,
+    "original_bytes": 1340226,
     "variants": [
       {
         "width": 480,
-        "path": "assets/optimized/1ae3f954e9c7-480.webp",
-        "bytes": 7832
+        "path": "assets/optimized/11011e053bd9-480.webp",
+        "bytes": 5922
       },
       {
         "width": 960,
-        "path": "assets/optimized/1ae3f954e9c7-960.webp",
-        "bytes": 53884
+        "path": "assets/optimized/11011e053bd9-960.webp",
+        "bytes": 20474
       },
       {
         "width": 1600,
-        "path": "assets/optimized/1ae3f954e9c7-1600.webp",
-        "bytes": 184612
+        "path": "assets/optimized/11011e053bd9-1600.webp",
+        "bytes": 73022
       },
       {
-        "width": 2400,
-        "path": "assets/optimized/1ae3f954e9c7-2400.webp",
-        "bytes": 372488
+        "width": 2048,
+        "path": "assets/optimized/11011e053bd9-2048.webp",
+        "bytes": 112400
       }
     ]
   },

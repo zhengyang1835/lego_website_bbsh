@@ -255,7 +255,6 @@ button.gallery-trigger {
 @media (max-width: 760px) {
   .home-hero { background-image: url('../optimized/51a5eb383372-960.webp'); }
 }
-.biography-page-hero { background-position: center, 52% top; }
 .hero-bg-video { opacity: 0; }
 .hero-bg-video.is-playing { opacity: 1; }
 
@@ -1683,11 +1682,11 @@ body.en .contact-hero h1 {
   overflow-wrap: anywhere;
 }
 
+/* Keep the face in the upper right and the title over the darker left side. */
+.biography-page-hero { background-position: center, 60% top; }
 @media (max-width: 760px) {
-  .biography-page-hero { background-position: center, 53% top; }
+  .biography-page-hero { background-position: center, 61% top; }
 }
-
-.biography-page-hero { background-position: center, 60% 35%; }
 .video-slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0; }
 .video-slider > .card { flex: 0 0 min(820px, 88%); min-width: 0; scroll-snap-align: start; }
 .product-card > a { display: block; }
