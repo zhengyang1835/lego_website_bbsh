@@ -1345,6 +1345,33 @@
       }
     ]
   },
+  "assets/picture/gallery/photography/bbsh-creative-journey.jpg": {
+    "width": 3840,
+    "height": 2160,
+    "original_bytes": 16708151,
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/optimized/51a5eb383372-480.webp",
+        "bytes": 40204
+      },
+      {
+        "width": 960,
+        "path": "assets/optimized/51a5eb383372-960.webp",
+        "bytes": 124134
+      },
+      {
+        "width": 1600,
+        "path": "assets/optimized/51a5eb383372-1600.webp",
+        "bytes": 277346
+      },
+      {
+        "width": 2400,
+        "path": "assets/optimized/51a5eb383372-2400.webp",
+        "bytes": 507926
+      }
+    ]
+  },
   "assets/picture/video-covers/BV1z94Y6bEn6.jpg": {
     "width": 2560,
     "height": 1440,

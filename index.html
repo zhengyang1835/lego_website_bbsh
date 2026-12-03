@@ -28,8 +28,9 @@
 
     <main>
       <section class="hero home-hero">
-        <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-          <source src="assets/video/background_new.mp4?v=20260424-background-new" type="video/mp4">
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/video/background-original-poster.webp" data-background-video data-mobile-src="assets/video/background-original-mobile.mp4">
+          <source src="assets/video/background-original-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+          <source src="assets/video/background_new.mp4" type="video/mp4">
         </video>
         <div class="hero-content">
           <div class="hero-card">
@@ -117,6 +118,6 @@
     </main>
 
     <footer class="site-footer"><span data-i18n="footer">© 2026 半北山河官方网站</span></footer>
-    <script src="assets/js/main.js?v=20261112-work-labels-2"></script>
+    <script src="assets/js/main.js?v=20261203-background-fallback"></script>
   </body>
 </html>

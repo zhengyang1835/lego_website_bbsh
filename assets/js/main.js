@@ -172,6 +172,7 @@ const translations = {
     photoGalleryLead: "从经典套装到摄影作品与怀旧系列，按主题浏览乐高影像收藏",
     classicSetsTitle: "经典套装",
     photographyTitle: "摄影作品",
+    creativeJourneyAlt: "半北山河创作历程拼图：乐高作品、拍摄幕后与纪念时刻",
     nostalgicPostersTitle: "怀旧系列",
     videosTitle: "Bilibili 视频",
     loadVideo: "点击播放视频",
@@ -388,6 +389,7 @@ const translations = {
     photoGalleryLead: "Browse LEGO imagery by theme, from classic sets and photography to nostalgic collections.",
     classicSetsTitle: "Classic Sets",
     photographyTitle: "Photography",
+    creativeJourneyAlt: "BBSH Studio creative journey collage: LEGO builds, behind the scenes, and memorable moments",
     nostalgicPostersTitle: "Nostalgic Collections",
     videosTitle: "Bilibili Videos",
     loadVideo: "Play video",
@@ -711,7 +713,52 @@ function bindVideoPlayers() {
   });
 }
 
+// Give each quality level at most 10 seconds to start or resume playback.
+function bindBackgroundVideo() {
+  const video = document.querySelector("[data-background-video]");
+  if (!video) return;
+  const mobile = video.dataset.mobileSrc;
+  const mobileUrl = new URL(mobile, document.baseURI).href;
+  let lowQuality = matchMedia("(max-width: 760px)").matches;
+  let stopped = false;
+  let timer;
+  const clearTimer = () => clearTimeout(timer);
+  const fallback = () => {
+    clearTimer();
+    if (stopped) return;
+    if (!lowQuality && video.currentSrc !== mobileUrl) {
+      lowQuality = true;
+      video.src = mobile;
+      video.load();
+      armTimer();
+      video.play().catch(() => {}); // The timeout also handles autoplay denial.
+    } else {
+      stopped = true;
+      video.pause();
+      video.removeAttribute("src");
+      video.querySelectorAll("source").forEach(source => source.remove());
+      video.load(); // Return to the poster and stop downloading.
+    }
+  };
+  const armTimer = () => {
+    if (!stopped && !document.hidden) {
+      clearTimer();
+      timer = setTimeout(fallback, 10000);
+    }
+  };
+  video.addEventListener("playing", clearTimer);
+  video.addEventListener("waiting", armTimer);
+  video.addEventListener("error", fallback);
+  // Source failures do not necessarily emit an error on the video itself.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimer();
+    else if (!stopped && (video.paused || video.readyState < 3)) armTimer();
+  });
+  if (video.paused || video.readyState < 3) armTimer();
+}
+
 function init() {
+  bindBackgroundVideo();
   bindGalleryNavigation();
   bindVideoPlayers();
   bindLanguage();
