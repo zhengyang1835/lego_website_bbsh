@@ -1,5 +1,7 @@
 const translations = {
   zh: {
+    articleQuizQuestion: "隐藏彩蛋：给出下列两款套装编号之和：1.幻影忍者试播集套装中有六只爪子的元素神龙的一款套装，2.星球大战2012年发行的episode3套装中绝地数量最多的一款套装",
+    articleQuizPlaceholder: "输入编号之和", articleQuizSubmit: "提交答案", articleQuizWrong: "答案不正确，再试一次吧。", articleQuizCorrect: "回答正确！", articleQuizCaption: "两位网站开发者",
     blogDate: "2026年11月4日",
     earlyTitle: "乐高幻影忍者早期宣传材料：纸质媒体时代的玩乐想象",
     earlyHero: "幻影忍者早期宣传材料",
@@ -12,7 +14,7 @@ const translations = {
     chinaVideoTitle: "全球最赚钱的玩具，是怎么进入中国的？",
     snakeVideoTitle: "可怕的，真的是蛇吗？",
     umarakVideoTitle: "为了一块面具花3000元？国内当年根本买不到！乐高生化战士71316巫马卡",
-    freeResources: "免费素材库", moreImages: "获取更多影像", getFreeResources: "获取免费素材", resourceLinkPending: "链接即将开放", resourceImageAlt: "经典乐高套装影像", newPhotoAlt: "乐高摄影作品",
+    featuredVideos: "精彩视频", freeResources: "免费素材库", moreImages: "获取更多影像", getFreeResources: "获取免费素材", resourceLinkPending: "链接即将开放", resourceImageAlt: "经典乐高套装影像", newPhotoAlt: "乐高摄影作品",
     product1Price: "售价19元", snakeVideoTitle: "可怕的，真的是蛇吗？", schoolVideoTitle: "18岁，我和你在高三，和乐高的故事。", previousVideos: "上一组", nextVideos: "下一组", moreVideos: "更多视频",
     product1Text: "前往闲鱼店铺选购。",
     product2Text: "五张摄影风明信片，记录东方建筑与乐高颗粒的交汇。",
@@ -221,6 +223,8 @@ const translations = {
     footer: "© 2026 半北山河官方网站"
   },
   en: {
+    articleQuizQuestion: "Hidden Easter egg: Add the numbers of these two sets: 1. The NINJAGO pilot-season set with a six-clawed elemental dragon. 2. The Star Wars Episode III set released in 2012 with the most Jedi.",
+    articleQuizPlaceholder: "Enter the sum of the set numbers", articleQuizSubmit: "Submit Answer", articleQuizWrong: "Not quite—try again.", articleQuizCorrect: "Correct!", articleQuizCaption: "The two website developers",
     blogDate: "November 4, 2026",
     earlyTitle: "Early LEGO NINJAGO Promotional Materials: Imagining Play in the Age of Print",
     earlyHero: "Early NINJAGO Promotional Materials",
@@ -233,7 +237,7 @@ const translations = {
     chinaVideoTitle: "How did the world’s most profitable toy brand enter China?",
     snakeVideoTitle: "Are snakes really what we should fear?",
     umarakVideoTitle: "3,000 yuan for a mask? It wasn’t even available in China at the time! LEGO BIONICLE Umarak the Destroyer (71316)",
-    freeResources: "Free Resource Library", moreImages: "Explore More Images", getFreeResources: "Get Free Resources", resourceLinkPending: "Link coming soon", resourceImageAlt: "Classic LEGO set photography", newPhotoAlt: "LEGO photography",
+    featuredVideos: "Featured Videos", freeResources: "Free Resource Library", moreImages: "Explore More Images", getFreeResources: "Get Free Resources", resourceLinkPending: "Link coming soon", resourceImageAlt: "Classic LEGO set photography", newPhotoAlt: "LEGO photography",
     product1Price: "CNY 19", snakeVideoTitle: "Terrifying—is it really a snake?", schoolVideoTitle: "At 18: Our final school year and our story with LEGO.", previousVideos: "Previous", nextVideos: "Next", moreVideos: "More videos",
     product1Text: "Shop on Xianyu.",
     product2Text: "Five photographic postcards celebrating Chinese architecture through LEGO bricks.",
@@ -791,5 +795,17 @@ document.querySelectorAll("[data-video-slide]").forEach(button => {
   button.addEventListener("click", () => {
     const slider = document.getElementById("more-videos");
     slider.scrollBy({left: Number(button.dataset.videoSlide) * slider.clientWidth, behavior: "smooth"});
+  });
+});
+
+document.querySelectorAll("[data-article-quiz]").forEach(form => {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const correct = form.elements.answer.value.trim() === "12047";
+    const status = document.getElementById("article-quiz-status");
+    status.dataset.i18n = correct ? "articleQuizCorrect" : "articleQuizWrong";
+    status.textContent = translations[getLang()][status.dataset.i18n];
+    form.elements.answer.setAttribute("aria-invalid", String(!correct));
+    if (correct) document.getElementById("article-quiz-reward").hidden = false;
   });
 });

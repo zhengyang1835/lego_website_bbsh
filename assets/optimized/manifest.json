@@ -53,6 +53,87 @@
       }
     ]
   },
+  "assets/picture/video-covers/BV1z94Y6bEn6.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "original_bytes": 543687,
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/optimized/3b9feff35b1d-480.webp",
+        "bytes": 25888
+      },
+      {
+        "width": 960,
+        "path": "assets/optimized/3b9feff35b1d-960.webp",
+        "bytes": 58300
+      },
+      {
+        "width": 1600,
+        "path": "assets/optimized/3b9feff35b1d-1600.webp",
+        "bytes": 105034
+      },
+      {
+        "width": 2400,
+        "path": "assets/optimized/3b9feff35b1d-2400.webp",
+        "bytes": 166406
+      }
+    ]
+  },
+  "assets/picture/video-covers/BV1H39kBWEas.jpg": {
+    "width": 2560,
+    "height": 1439,
+    "original_bytes": 1142370,
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/optimized/050bdafd0565-480.webp",
+        "bytes": 15272
+      },
+      {
+        "width": 960,
+        "path": "assets/optimized/050bdafd0565-960.webp",
+        "bytes": 85280
+      },
+      {
+        "width": 1600,
+        "path": "assets/optimized/050bdafd0565-1600.webp",
+        "bytes": 219930
+      },
+      {
+        "width": 2400,
+        "path": "assets/optimized/050bdafd0565-2400.webp",
+        "bytes": 404478
+      }
+    ]
+  },
+  "assets/picture/video-covers/BV1VVax6GEJh.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "original_bytes": 745935,
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/optimized/8d188d122cf3-480.webp",
+        "bytes": 30476
+      },
+      {
+        "width": 960,
+        "path": "assets/optimized/8d188d122cf3-960.webp",
+        "bytes": 81252
+      },
+      {
+        "width": 1600,
+        "path": "assets/optimized/8d188d122cf3-1600.webp",
+        "bytes": 151348
+      },
+      {
+        "width": 2400,
+        "path": "assets/optimized/8d188d122cf3-2400.webp",
+        "bytes": 229738
+      }
+    ]
+  },
   "assets/picture/用乐高讲好中国故事.jpg": {
     "width": 1264,
     "height": 1264,
@@ -430,6 +511,33 @@
       }
     ]
   },
+  "assets/picture/knowledge-blog/IMG_6511.JPG": {
+    "width": 4800,
+    "height": 3600,
+    "original_bytes": 3614506,
+    "variants": [
+      {
+        "width": 480,
+        "path": "assets/optimized/4b72d3d8fd94-480.webp",
+        "bytes": 45042
+      },
+      {
+        "width": 960,
+        "path": "assets/optimized/4b72d3d8fd94-960.webp",
+        "bytes": 137408
+      },
+      {
+        "width": 1600,
+        "path": "assets/optimized/4b72d3d8fd94-1600.webp",
+        "bytes": 314954
+      },
+      {
+        "width": 2400,
+        "path": "assets/optimized/4b72d3d8fd94-2400.webp",
+        "bytes": 609626
+      }
+    ]
+  },
   "assets/picture/biography/bbsh-identity.jpg": {
     "width": 2000,
     "height": 2000,
@@ -584,87 +692,6 @@
         "width": 2400,
         "path": "assets/optimized/dc348c5f8b4f-2400.webp",
         "bytes": 87690
-      }
-    ]
-  },
-  "assets/picture/video-covers/BV1z94Y6bEn6.jpg": {
-    "width": 2560,
-    "height": 1440,
-    "original_bytes": 543687,
-    "variants": [
-      {
-        "width": 480,
-        "path": "assets/optimized/3b9feff35b1d-480.webp",
-        "bytes": 25888
-      },
-      {
-        "width": 960,
-        "path": "assets/optimized/3b9feff35b1d-960.webp",
-        "bytes": 58300
-      },
-      {
-        "width": 1600,
-        "path": "assets/optimized/3b9feff35b1d-1600.webp",
-        "bytes": 105034
-      },
-      {
-        "width": 2400,
-        "path": "assets/optimized/3b9feff35b1d-2400.webp",
-        "bytes": 166406
-      }
-    ]
-  },
-  "assets/picture/video-covers/BV1H39kBWEas.jpg": {
-    "width": 2560,
-    "height": 1439,
-    "original_bytes": 1142370,
-    "variants": [
-      {
-        "width": 480,
-        "path": "assets/optimized/050bdafd0565-480.webp",
-        "bytes": 15272
-      },
-      {
-        "width": 960,
-        "path": "assets/optimized/050bdafd0565-960.webp",
-        "bytes": 85280
-      },
-      {
-        "width": 1600,
-        "path": "assets/optimized/050bdafd0565-1600.webp",
-        "bytes": 219930
-      },
-      {
-        "width": 2400,
-        "path": "assets/optimized/050bdafd0565-2400.webp",
-        "bytes": 404478
-      }
-    ]
-  },
-  "assets/picture/video-covers/BV1VVax6GEJh.jpg": {
-    "width": 2560,
-    "height": 1440,
-    "original_bytes": 745935,
-    "variants": [
-      {
-        "width": 480,
-        "path": "assets/optimized/8d188d122cf3-480.webp",
-        "bytes": 30476
-      },
-      {
-        "width": 960,
-        "path": "assets/optimized/8d188d122cf3-960.webp",
-        "bytes": 81252
-      },
-      {
-        "width": 1600,
-        "path": "assets/optimized/8d188d122cf3-1600.webp",
-        "bytes": 151348
-      },
-      {
-        "width": 2400,
-        "path": "assets/optimized/8d188d122cf3-2400.webp",
-        "bytes": 229738
       }
     ]
   },

@@ -47,7 +47,7 @@ def image_tag(match, page):
     elif page == 'index.html': sizes = '(max-width: 760px) 45vw, 280px'
     elif page == 'blog-ninjago-early-materials.html': sizes = '(max-width: 1000px) calc(100vw - 36px), 980px'
     elif page in ('materials.html', 'store.html'): sizes = '(max-width: 760px) calc(100vw - 36px), 400px'
-    if page == 'gallery-videos.html' and any(bv in source for bv in ('BV1z94Y6bEn6', 'BV1H39kBWEas', 'BV1VVax6GEJh')): sizes = '(max-width: 760px) 88vw, 820px'
+    if page == 'index.html' and any(bv in source for bv in ('BV1z94Y6bEn6', 'BV1H39kBWEas', 'BV1VVax6GEJh')): sizes = '(max-width: 760px) 88vw, 820px'
     if page == 'index.html' and '/gallery/classics/' in source: sizes = '(max-width: 760px) 88vw, 820px'
     if page == 'works.html' and 'archive' not in tag and source in ('assets/picture/门内.jpg', 'assets/picture/花繁.jpg', 'assets/picture/星外.jpg', 'assets/picture/文艺复兴.jpg', 'assets/picture/永夜.jpg'): sizes = '(max-width: 760px) 45vw, 280px'
     for name in ('src', 'srcset', 'sizes', 'width', 'height', 'loading', 'decoding', 'data-original-src'):
@@ -69,8 +69,8 @@ for page in ROOT.glob('*.html'):
         return "var(--responsive-page-image, url('%s')); --page-bg-mobile-image: url('%s'); --page-bg-desktop-image: url('%s')" % (match.group(1), '../optimized/' + Path(small).name, '../optimized/' + Path(large).name)
     # Original URL stays as fallback; responsive CSS replaces only the image layer.
     content = re.sub(r"(?:var\(--responsive-page-image, )?url\('([^']+)'\)\)?(?:; --page-bg-mobile-image: url\('[^']+'\); --page-bg-desktop-image: url\('[^']+'\))?", background, content)
-    content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-resource-button', content)
-    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261203-resource-button', content)
+    content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-article-quiz', content)
+    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261203-article-quiz', content)
     page.write_text(content)
 
 # Shared decorative background in CSS (preserve existing gradient and composition).
