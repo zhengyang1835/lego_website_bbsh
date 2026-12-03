@@ -184,7 +184,8 @@ const translations = {
     storeTitle: "官方商店",
     storeLead: "欢迎进入官方商店选购相关周边",
     taobao: "淘宝店铺",
-    xianyu: "咸鱼店铺",
+    xianyu: "闲鱼店铺",
+    bilibiliSupport: "B站充电",
     product1: "黑袍诗人纪念立牌",
     product2: "中式 MOC 明信片套组",
     product3: "半北山河颗粒徽章",
@@ -214,6 +215,7 @@ const translations = {
     formMessage: "留言内容",
     formSubmit: "发送留言",
     formEndpointMissing: "请先在 Formspree 创建表单并配置表单地址。",
+    developerCredit: "本网站由JohnKnight007开发",
     footer: "© 2026 半北山河官方网站"
   },
   en: {
@@ -402,6 +404,7 @@ const translations = {
     storeLead: "Welcome to our official store—explore our merchandise.",
     taobao: "Taobao Store",
     xianyu: "Xianyu Store",
+    bilibiliSupport: "Support on Bilibili",
     product1: "Black-Robed Poet Commemorative Stand",
     product2: "Chinese-Inspired MOC Postcard Set",
     product3: "Banbei Shanhe Brick Badge",
@@ -431,6 +434,7 @@ const translations = {
     formMessage: "Message",
     formSubmit: "Send message",
     formEndpointMissing: "Create a Formspree form and configure its endpoint before sending.",
+    developerCredit: "Website developed by JohnKnight007",
     footer: "© 2026 Banbei Shanhe official website"
   }
 };
@@ -713,48 +717,54 @@ function bindVideoPlayers() {
   });
 }
 
-// Give each quality level at most 10 seconds to start or resume playback.
+// Prefer the photo when actual playback cannot keep up; no location lookup needed.
 function bindBackgroundVideo() {
   const video = document.querySelector("[data-background-video]");
   if (!video) return;
-  const mobile = video.dataset.mobileSrc;
-  const mobileUrl = new URL(mobile, document.baseURI).href;
-  let lowQuality = matchMedia("(max-width: 760px)").matches;
   let stopped = false;
+  let started = false;
   let timer;
   const clearTimer = () => clearTimeout(timer);
   const fallback = () => {
-    clearTimer();
     if (stopped) return;
-    if (!lowQuality && video.currentSrc !== mobileUrl) {
-      lowQuality = true;
-      video.src = mobile;
-      video.load();
-      armTimer();
-      video.play().catch(() => {}); // The timeout also handles autoplay denial.
-    } else {
-      stopped = true;
-      video.pause();
-      video.removeAttribute("src");
-      video.querySelectorAll("source").forEach(source => source.remove());
-      video.load(); // Return to the poster and stop downloading.
-    }
+    stopped = true;
+    clearTimer();
+    video.classList.remove("is-playing");
+    video.pause();
+    video.removeAttribute("src");
+    video.querySelectorAll("source").forEach(source => source.remove());
+    video.load(); // Cancel media downloads; the responsive CSS photo remains visible.
   };
   const armTimer = () => {
-    if (!stopped && !document.hidden) {
-      clearTimer();
-      timer = setTimeout(fallback, 10000);
-    }
+    if (stopped || document.hidden || timer) return;
+    timer = setTimeout(fallback, started ? 4000 : 6000);
   };
-  video.addEventListener("playing", clearTimer);
+  const resetTimer = () => { clearTimer(); timer = undefined; };
+  video.addEventListener("playing", () => {
+    if (stopped) return;
+    started = true;
+    resetTimer();
+    video.classList.add("is-playing");
+  });
   video.addEventListener("waiting", armTimer);
   video.addEventListener("error", fallback);
-  // Source failures do not necessarily emit an error on the video itself.
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearTimer();
+    if (document.hidden) resetTimer();
     else if (!stopped && (video.paused || video.readyState < 3)) armTimer();
   });
-  if (video.paused || video.readyState < 3) armTimer();
+  const connection = navigator.connection;
+  if (connection && (connection.saveData || /^(slow-2g|2g)$/.test(connection.effectiveType) ||
+      (connection.downlink > 0 && connection.downlink < 1.5))) {
+    fallback();
+    return;
+  }
+  if (!video.paused && video.readyState >= 3) {
+    started = true;
+    video.classList.add("is-playing");
+  } else {
+    armTimer();
+    video.play().catch(fallback);
+  }
 }
 
 function init() {

@@ -250,8 +250,14 @@ button.gallery-trigger {
 }
 
 .home-hero {
-  background: #050505;
+  background: #050505 url('../optimized/51a5eb383372-2400.webp') center / cover no-repeat;
 }
+@media (max-width: 760px) {
+  .home-hero { background-image: url('../optimized/51a5eb383372-960.webp'); }
+}
+.biography-page-hero { background-position: center, 52% top; }
+.hero-bg-video { opacity: 0; }
+.hero-bg-video.is-playing { opacity: 1; }
 
 .hero-bg-video {
   position: absolute;
@@ -1391,6 +1397,13 @@ input[type="file"] {
   opacity: 0;
 }
 
+.developer-credit {
+  margin: 12px 18px 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .site-footer {
   padding: 42px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1566,7 +1579,7 @@ img { height: auto; }
   .page-hero { --responsive-page-image: var(--page-bg-mobile-image); }
 
   /* Give these wide originals their own phone compositions; desktop stays intact. */
-  .biography-page-hero {
+  .works-page-hero {
     background-size: cover, auto max(125%, 56.25vw);
     background-position: center, 50% 85%;
     background-repeat: no-repeat;
@@ -1585,7 +1598,7 @@ img { height: auto; }
   }
 }
 @media (max-width: 760px) and (orientation: landscape) {
-  .biography-page-hero {
+  .works-page-hero {
     background-position: center, 50% 25%;
   }
 }
@@ -1665,4 +1678,8 @@ body.en .hero-card h1,
 body.en .contact-hero h1 {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .biography-page-hero { background-position: center, 53% top; }
 }
