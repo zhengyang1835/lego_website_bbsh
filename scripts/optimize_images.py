@@ -56,8 +56,8 @@ def image_tag(match, page):
         tag = re.sub(r'\s+' + name + r'="[^"]*"', '', tag)
     fallback = min(item['variants'], key=lambda x: abs(x['width'] - 960))['path']
     if 'data-hero-photo' in tag:
-        # A small first image must finish before JS starts video or a sharper photo.
-        fallback = item['variants'][0]['path']
+        # Load a sharp desktop photo first; the picture source selects mobile.
+        fallback = min(item['variants'], key=lambda x: abs(x['width'] - 2400))['path']
         return tag[:-1] + (' src="%s" width="%s" height="%s" loading="eager" decoding="async" data-original-src="%s">' % (fallback, item['width'], item['height'], source))
     srcset = ', '.join('%s %sw' % (v['path'], v['width']) for v in item['variants'])
     # Images are all after page heroes; native lazy loading still fetches nearby images.
@@ -76,7 +76,7 @@ for page in ROOT.glob('*.html'):
     # Original URL stays as fallback; responsive CSS replaces only the image layer.
     content = re.sub(r"(?:var\(--responsive-page-image, )?url\('([^']+)'\)\)?(?:; --page-bg-mobile-image: url\('[^']+'\); --page-bg-desktop-image: url\('[^']+'\))?", background, content)
     content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-hero-fallback', content)
-    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261203-hero-fallback', content)
+    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261204-photo-first', content)
     page.write_text(content)
 
 # Shared decorative background in CSS (preserve existing gradient and composition).

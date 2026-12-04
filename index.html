@@ -28,7 +28,10 @@
 
     <main>
       <section class="hero home-hero">
-        <img class="hero-bg-photo" alt="" fetchpriority="high" data-hero-photo data-mobile-photo="assets/optimized/51a5eb383372-960.webp" data-desktop-photo="assets/optimized/51a5eb383372-2400.webp" src="assets/optimized/51a5eb383372-480.webp" width="3840" height="2160" loading="eager" decoding="async" data-original-src="assets/picture/gallery/photography/bbsh-creative-journey.jpg">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/optimized/51a5eb383372-960.webp">
+        <img class="hero-bg-photo" alt="" fetchpriority="high" data-hero-photo data-mobile-photo="assets/optimized/51a5eb383372-960.webp" data-desktop-photo="assets/optimized/51a5eb383372-2400.webp" src="assets/optimized/51a5eb383372-2400.webp" width="3840" height="2160" loading="eager" decoding="async" data-original-src="assets/picture/gallery/photography/bbsh-creative-journey.jpg">
+        </picture>
         <video class="hero-bg-video" muted loop playsinline preload="none" aria-hidden="true" data-background-video>
           <source data-src="assets/video/background-original-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
           <source data-src="assets/video/background_new.mp4" type="video/mp4">
@@ -127,6 +130,6 @@
     </main>
 
     <footer class="site-footer"><span data-i18n="footer">© 2026 半北山河官方网站</span><p class="developer-credit" data-i18n="developerCredit">本网站由JohnKnight007开发</p></footer>
-    <script src="assets/js/main.js?v=20261203-hero-fallback"></script>
+    <script src="assets/js/main.js?v=20261204-photo-first"></script>
   </body>
 </html>

@@ -740,27 +740,13 @@ function bindBackgroundVideo() {
   let started = false;
   let requested = false;
   let photoReady = false;
-  let upgraded = false;
+  const photoDeadline = performance.now() + 4000;
+  const photoTimer = setTimeout(() => { if (!photoReady) fallback(); }, 4000);
   let timer;
   let retryTimer;
   let failures = 0;
-  const smallPhoto = photo.getAttribute("src");
+  const initialPhoto = photo.currentSrc || photo.getAttribute("src");
   const resetTimer = () => { clearTimeout(timer); timer = undefined; };
-  const sharpenPhoto = () => {
-    if (!photoReady || upgraded || (connection && connection.saveData)) return;
-    upgraded = true;
-    const sharper = new Image();
-    sharper.fetchPriority = "low";
-    const src = window.matchMedia("(max-width: 760px)").matches || slowConnection()
-      ? photo.dataset.mobilePhoto : photo.dataset.desktopPhoto;
-    sharper.onload = async () => {
-      try {
-        await sharper.decode();
-        photo.src = src; // Only replace a working photo after its replacement decodes.
-      } catch (_) { /* Keep the small photo if decoding fails. */ }
-    };
-    sharper.src = src;
-  };
   const fallback = () => {
     if (stopped) return;
     stopped = true;
@@ -769,7 +755,7 @@ function bindBackgroundVideo() {
     video.pause();
     video.removeAttribute("src");
     video.load(); // Sources remain inert data-src attributes; cancel media downloads.
-    sharpenPhoto();
+    clearTimeout(photoTimer);
   };
   const armTimer = () => {
     if (stopped || document.hidden || timer !== undefined) return;
@@ -812,24 +798,27 @@ function bindBackgroundVideo() {
     if (photoReady || !photo.naturalWidth) return;
     photoReady = true;
     clearTimeout(retryTimer);
+    clearTimeout(photoTimer);
+    if (performance.now() > photoDeadline) fallback();
     // Give the browser a paint opportunity before initiating media downloads.
     window.requestAnimationFrame(() => window.requestAnimationFrame(startVideo));
-    if (stopped) sharpenPhoto();
+
   };
   photo.addEventListener("load", onPhotoReady);
   photo.addEventListener("error", () => {
     if (photoReady || failures >= 3) return;
     failures += 1;
     retryTimer = setTimeout(() => {
-      // Try an independent variant, then retry the small file without a cached error.
-      photo.src = failures === 1 ? photo.dataset.mobilePhoto : `${smallPhoto}?retry=${failures}`;
+      // Retry the selected full-resolution photo without a cached error.
+      photo.closest("picture").querySelectorAll("source").forEach(source => source.remove());
+      photo.src = `${initialPhoto}?retry=${failures}`;
     }, 1500 * failures);
   });
   window.addEventListener("online", () => {
     if (photoReady) return;
     clearTimeout(retryTimer);
     failures = 0;
-    photo.src = smallPhoto;
+    photo.src = initialPhoto;
   });
   if (photo.complete) {
     if (photo.naturalWidth) onPhotoReady();
