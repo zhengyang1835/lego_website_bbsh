@@ -218,6 +218,9 @@ const translations = {
     formSubject: "主题",
     formMessage: "留言内容",
     formSubmit: "发送留言",
+    formSending: "正在发送，请稍候…",
+    formSent: "留言发送成功，谢谢！",
+    formFailed: "暂未确认发送成功，请稍后重试，或使用下方邮箱联系。留言内容已保留。",
     formEndpointMissing: "请先在 Formspree 创建表单并配置表单地址。",
     developerCredit: "本网站由JohnKnight007开发",
     footer: "© 2026 半北山河官方网站"
@@ -441,6 +444,9 @@ const translations = {
     formSubject: "Subject",
     formMessage: "Message",
     formSubmit: "Send message",
+    formSending: "Sending your message…",
+    formSent: "Your message has been sent. Thank you!",
+    formFailed: "Delivery could not be confirmed. Please retry later or use the email below. Your message has been kept.",
     formEndpointMissing: "Create a Formspree form and configure its endpoint before sending.",
     developerCredit: "Website developed by JohnKnight007",
     footer: "© 2026 Banbei Shanhe official website"
@@ -695,14 +701,56 @@ function bindQa() {
 
 function bindContactForm() {
   const form = document.querySelector("[data-contact-form]");
-  if (!form) return;
-  form.addEventListener("submit", (event) => {
-    if (!form.action.includes("YOUR_FORM_ID")) return;
+  if (!form || !window.fetch || !window.AbortController) return;
+  const status = document.querySelector("[data-contact-status]");
+  const endpoints = [...new Set([form.action, form.dataset.backupAction].filter(Boolean))];
+  let sending = false;
+  const showStatus = key => {
+    if (!status) return;
+    status.dataset.i18n = key;
+    status.textContent = translations[getLang()][key];
+  };
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    const status = document.querySelector("[data-contact-status]");
-    if (status) {
-      status.dataset.i18n = "formEndpointMissing";
-      status.textContent = translations[getLang()].formEndpointMissing;
+    if (sending || !form.reportValidity()) return;
+    if (form.action.includes("YOUR_FORM_ID")) {
+      showStatus("formEndpointMissing");
+      return;
+    }
+    const data = new FormData(form);
+    const accepted = new Set();
+    sending = true;
+    const controls = [...form.elements].map(control => [control, control.disabled]);
+    controls.forEach(([control]) => { control.disabled = true; });
+    form.setAttribute("aria-busy", "true");
+    showStatus("formSending");
+    try {
+      await Promise.allSettled(endpoints.map(async url => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+            signal: controller.signal
+          });
+          const result = await response.json();
+          if (response.ok && result.ok === true) accepted.add(url);
+        } finally {
+          clearTimeout(timeout);
+        }
+      }));
+      if (accepted.size > 0) {
+        showStatus("formSent");
+        form.reset();
+      } else {
+        showStatus("formFailed");
+      }
+    } finally {
+      controls.forEach(([control, disabled]) => { control.disabled = disabled; });
+      form.removeAttribute("aria-busy");
+      sending = false;
     }
   });
 }

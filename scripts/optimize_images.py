@@ -76,7 +76,7 @@ for page in ROOT.glob('*.html'):
     # Original URL stays as fallback; responsive CSS replaces only the image layer.
     content = re.sub(r"(?:var\(--responsive-page-image, )?url\('([^']+)'\)\)?(?:; --page-bg-mobile-image: url\('[^']+'\); --page-bg-desktop-image: url\('[^']+'\))?", background, content)
     content = re.sub(r'assets/css/styles.css\?v=[^"\s]+', 'assets/css/styles.css?v=20261203-hero-fallback', content)
-    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261204-photo-first', content)
+    content = re.sub(r'assets/js/main.js\?v=[^"\s]+', 'assets/js/main.js?v=20261204-contact-status', content)
     page.write_text(content)
 
 # Shared decorative background in CSS (preserve existing gradient and composition).
