@@ -17,7 +17,7 @@
 - 延续现有深色背景、浅色文字、金色强调、少量红蓝绿积木色、图片主导的视觉体系；复用 `assets/css/styles.css` 中的变量和组件。
 - 保持清楚的标题层级、留白、导航、阅读对比度和一致的卡片样式。兼顾手机、桌面和 Retina 屏幕。
 - **中文为默认与主要展示语言，英文为次要语言，通过切换按钮提供。** HTML 中保留可直接阅读的中文默认内容和 `lang="zh-CN"`。
-- 新增或修改常规界面文案时，同步维护 `assets/js/main.js` 的 `translations.zh`、`translations.en` 及对应的 `data-i18n`、`data-i18n-placeholder`、`data-i18n-value`。英文表达自然，保持工作室身份与原意。
+- 新增或修改常规界面文案时，同步维护 `assets/js/main.js` 的 `translations.zh`、`translations.en` 及对应的 `data-i18n`、`data-i18n-placeholder`、`data-i18n-value`。英文表达自然，保证乐高相关术语中英文对照准确，保持工作室身份与原意。例如：半北山河英文翻译为BBSH。
 - 当前语言偏好存储于 `localStorage` 的 `bbsh-lang`，切换时更新文档语言并同步 Giscus 语言；保留这一行为。现有长篇文章不全是双语，不能把未翻译的内容描述成已完整支持英文。
 - 使用语义化链接、按钮、表单标签和可见的键盘焦点。内容图片提供恰当替代文字；纯装饰或与相邻标题重复的图片可使用空 `alt`。
 
